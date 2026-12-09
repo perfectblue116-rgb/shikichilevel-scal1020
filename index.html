@@ -2047,7 +2047,8 @@ async function cadSceneToPdf(scene,env){
     if(c==='background'){R=G=B=255;}
     else{const m=/^#([0-9a-f]{6})/i.exec(c||'');if(m){const n=parseInt(m[1],16);R=n>>16&255;G=n>>8&255;B=n&255;}}
     if(c!=='background'){
-      const lum=(0.299*R+0.587*G+0.114*B)/255;
+      R=G=B=0;                                                   // CAD→PDFは白黒（線・文字・塗りすべて黒）で出力
+      const lum=0;
       if(lum>0.93){R=G=B=0;}                                   // 白(7番色など)は白紙で見えないので黒に
       else if(dark&&lum>0.75){R*=0.72;G*=0.72;B*=0.72;}         // 黄・水色など明るい色は少し濃く
     }
